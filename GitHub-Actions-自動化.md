@@ -35,6 +35,12 @@ GitHub Actions 是有免費額度的，但對於大多數個人使用者來說�
 
 1. Value：貼上你的 API 金鑰
 ***
+建立 GitHub Actions 自動流程
+
+1. 在 repo 中新增 .github/workflows/daily.yml 檔案
+
+1. 撰入逐步執行內容
+***
 
 將 weather_diary.py 的內容改存為 weather_diary.py.template 並推上 GitHub。
 
