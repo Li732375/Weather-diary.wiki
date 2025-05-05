@@ -7,10 +7,11 @@
 本專案每日上午 7 點自動更新氣象資料，並將其整理後輸出 README.md。  
 這裡會記錄一些有關該專案印象深刻或自我突破的紀錄整理：
 
-- 資料來源與時間處理
+- [資料來源](https://github.com/Li732375/weather-diary/wiki/%E8%B3%87%E6%96%99%E4%BE%86%E6%BA%90)
 - GitHub Actions 自動化
 - matplotlib 中文字體無法顯示
 - Tables 資料夾未清空導致體積膨脹
+- 時區問題
 - 效能優化-使用多執行緒
 - 效能優化-改採多進程 multiprocessing
 - 顏色依數值漸層
