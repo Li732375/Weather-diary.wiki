@@ -1,0 +1,22 @@
+# 🏢 Welcome to the Weather-diary wiki!
+
+歡迎來到 **Weather-diary** 專案的 Wiki！  
+
+## 📌 專案介紹
+
+本專案每日上午 7 點自動更新氣象資料，並將其整理後輸出 README.md。  
+這裡會記錄一些有關該專案印象深刻或自我突破的紀錄整理：
+
+- 資料來源與時間處理
+- matplotlib 中文字體無法顯示
+- Tables 資料夾未清空導致體積膨脹
+- GitHub Actions 自動化
+- 效能優化-使用多執行緒
+- 效能優化-使用多進程 multiprocessing
+- 顏色依數值漸層
+
+---
+
+本專案僅供學術與研究用途，請勿用於非法用途。
+
+
