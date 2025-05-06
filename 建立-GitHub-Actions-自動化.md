@@ -88,7 +88,7 @@ jobs:
 - name: Checkout repository
   uses: actions/checkout@v3
 ```
-這讓虛擬機器取得你專案的完整內容。
+整個 repository 的內容（包含所有檔案與資料夾） 會被 checkout 進 runner 的執行環境。
 
 ---
 
