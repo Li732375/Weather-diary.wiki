@@ -85,6 +85,18 @@ run: echo Hello echo World
 
 
 # 權限問題
+```
+remote: Permission to Li732375/weather-diary.git denied to github-actions[bot].
+fatal: unable to access 'https://github.com/Li732375/weather-diary/': The requested URL returned error: 403
+```
+這個錯誤表示 GitHub Actions 嘗試推送（git push）時遭到拒絕（403 Forbidden），原因是 github-actions[bot] 沒有權限對你的儲存庫進行推送。
+
+解法：
+
+
+
+>  repo 為 Private 或 Public 都可
+
 
 
 
