@@ -1,3 +1,7 @@
+# GitHub Actions ?
+
+GitHub Actions 是 GitHub 提供的自動化工具，透過撰寫 `.yml` 檔案，你可以讓程式定時執行、自動部署，甚至每日自動更新資料。本篇將用一個「每日氣象更新」的範例 `.yml`，幫助新手快速理解 GitHub Actions 的語法結構與功能。
+
 # 🔧 如何在 GitHub 上自動執行程式？
 
 步驟總覽：
@@ -34,8 +38,6 @@ GitHub Actions 是有免費額度的，但對於大多數個人使用者來說�
 1. Value：貼上你的 API 金鑰
 ***
 # 建立 GitHub Actions 自動流程
-
-GitHub Actions 是 GitHub 提供的自動化工具，透過撰寫 `.yml` 檔案，你可以讓程式定時執行、自動部署，甚至每日自動更新資料。本篇將用一個「每日氣象更新」的範例 `.yml`，幫助新手快速理解 GitHub Actions 的語法結構與功能。
 
 1. 在 repo 中新增 .github/workflows/daily.yml 檔案
 
