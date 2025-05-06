@@ -1,11 +1,6 @@
 # 🏢 Welcome to the Weather-diary wiki!
 
-歡迎來到 **Weather-diary** 專案的 Wiki！  
-
-## 📌 專案介紹
-
-本專案每日上午 7 點自動更新氣象資料，並將其整理後輸出 README.md。  
-這裡會整理一些有關該專案印象深刻紀錄或自我突破的嘀咕：
+這裡統合一些有關該專案製作過程印象深刻的紀錄或自我突破的嘀咕：
 
 - [關於資料來源](https://github.com/Li732375/weather-diary/wiki/%E8%B3%87%E6%96%99%E4%BE%86%E6%BA%90)
 - [建立 GitHub Actions 自動化](https://github.com/Li732375/Weather-diary/wiki/%E5%BB%BA%E7%AB%8B-GitHub-Actions-%E8%87%AA%E5%8B%95%E5%8C%96)
@@ -18,6 +13,8 @@
 - 顏色依數值漸層
 
 > 恩！其實雖然專案說明寫高雄氣象，其實將 URL 的一段代碼換成其他縣市的，新的資訊就誕生囉!!
+
+> json 檔只是額外儲存提供參考用（會一併更新），並未使用到讀取寫入的功能。
 
 ---
 
