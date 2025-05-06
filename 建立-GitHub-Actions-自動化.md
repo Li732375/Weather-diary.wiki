@@ -41,7 +41,7 @@ GitHub Actions 是 GitHub 提供的自動化工具，透過撰寫 `.yml` 檔案�
 
 > .yml 檔案是一個 GitHub Actions 的**工作流程檔案**，用來定義你要自動執行什麼指令、什麼時候執行。
 
-## 🔩 基本架構： `.yml`應從 **上到下** 看
+## 🔩 基本架構： `.yml`應由 **上往下** 看
 
 ### 1. `name`：工作流程的名稱
 
@@ -188,13 +188,9 @@ Google 的 [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) �
 
 ---
 
-## 🧪 想進階？可研究的主題
+## 🧪 進階研究的主題
 
 * 使用 `matrix` 平行跑不同版本
 * 上傳圖表到 artifact 或外部空間（如 S3）
 * 將 log 轉成報告格式（HTML/PDF）
 * 設定條件分支、快取 `.venv` 加速 CI
-
----
-
-最後，將 weather_diary.py 的內容改存為 weather_diary.py.template 並推上 GitHub。
