@@ -1,5 +1,18 @@
 # .yml 時區設定
 
+```
+git add .
+git commit -m "每日氣象更新：$(date '+%Y-%m-%d')" || echo "No changes to commit
+```
+根據 GitHub Actions runner 預設的時區（UTC） 來執行，因此取得的時間不是台灣時間（UTC+8）。
+
+解法：
+
+使用 TZ 環境變數來指定時區，更新為
+```
+git add .
+git commit -m "每日氣象更新：$(TZ=Asia/Taipei date '+%Y-%m-%d')" || echo "No changes to commit"
+```
 
 # YAML 中的 `run: |` 是什麼意思？
 
