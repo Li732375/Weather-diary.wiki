@@ -93,6 +93,17 @@ fatal: unable to access 'https://github.com/Li732375/weather-diary/': The reques
 
 解法：
 
+確認啟用 workflow 的 GITHUB_TOKEN 寫入權限，請依以下步驟操作：
+
+1. 到你的 GitHub 專案頁面。
+
+1. 點右上角 ⚙️ Settings → 左側選單點 Actions → General
+
+1. 拉到 "Workflow permissions"
+
+1. 確保有勾選 "Read and write permissions"
+
+1. 若有異動，記得點下方 Save
 
 
 >  repo 為 Private 或 Public 都可
