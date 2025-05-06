@@ -105,10 +105,6 @@ fatal: unable to access 'https://github.com/Li732375/weather-diary/': The reques
 
 1. 若有異動，記得點下方 Save
 
-
 >  repo 為 Private 或 Public 都可
 
-
-
-
-參考網址：
+其他參考網址：https://hackmd.io/@xq/github-pages-deploy-action-permission-denied
