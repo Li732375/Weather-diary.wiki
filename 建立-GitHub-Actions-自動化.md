@@ -41,17 +41,27 @@ GitHub Actions 是有免費額度的，但對於大多數個人使用者來說�
 
 1. 撰入逐步執行內容
 ***
+快速閱覽
+
+# 🚀 新手入門 GitHub Actions：每日氣象自動更新 `.yml` 教學
+
+GitHub Actions 是 GitHub 提供的 CI/CD 工具，可以讓你**自動執行任務**，像是每天定時更新氣象圖表。本教學將帶你快速了解 `.yml` 工作流程設定的關鍵結構與功能。
+
+---
+
+## 🧱 `.github/workflows/*.yml` 是什麼？
+
+這是一個 GitHub Actions 的**工作流程檔案**，用來定義你要自動執行什麼指令、什麼時候執行。
+
+---
+
+## 📘 範例檔案簡析
+
+```yaml
+name: Daily Weather Update
+
+👉 這是工作流程的名稱，會出現在 GitHub 的 Actions 介面中。
+
+***
 
 將 weather_diary.py 的內容改存為 weather_diary.py.template 並推上 GitHub。
-
-## .yml 時區設定
-
-## 專案中的空資料夾
-
-## 模板檔
-
-
-
-## 權限問題
-
-參考網址：
