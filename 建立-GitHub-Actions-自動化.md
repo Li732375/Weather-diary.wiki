@@ -35,32 +35,19 @@ GitHub Actions 是有免費額度的，但對於大多數個人使用者來說�
 ***
 # 建立 GitHub Actions 自動流程
 
-1. 在 repo 中新增 .github/workflows/daily.yml 檔案
-
-1. 撰入逐步執行內容
-
----
-
-# 🧱 `.github/workflows/*.yml` 是什麼？
-
-這是一個 GitHub Actions 的**工作流程檔案**，用來定義你要自動執行什麼指令、什麼時候執行。
-
----
-
-# 🚀 GitHub Actions `.yml` 入門教學：以每日氣象更新為例
-
 GitHub Actions 是 GitHub 提供的自動化工具，透過撰寫 `.yml` 檔案，你可以讓程式定時執行、自動部署，甚至每日自動更新資料。本篇將用一個「每日氣象更新」的範例 `.yml`，幫助新手快速理解 GitHub Actions 的語法結構與功能。
 
----
+1. 在 repo 中新增 .github/workflows/daily.yml 檔案
 
-## 🔩 基本架構：從上到下看應 `.yml`
+> .yml 檔案是一個 GitHub Actions 的**工作流程檔案**，用來定義你要自動執行什麼指令、什麼時候執行。
+
+## 🔩 基本架構： `.yml`應從 **上到下** 看
 
 ### 1. `name`：工作流程的名稱
 
 ```yaml
 name: Daily Weather Update
 ```
-
 這是你在 GitHub Actions 介面上看到的工作流程名稱，純粹是為了辨識用途。
 
 ---
@@ -73,7 +60,6 @@ on:
     - cron: '0 23 * * *'  # 臺灣時間每天早上 07:00（UTC 23:00）
   workflow_dispatch:
 ```
-
 這裡有兩種觸發方式：
 
 * `schedule`: 定時執行，格式為 [Cron](https://crontab.guru/)
@@ -88,7 +74,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
 ```
-
 這裡的 `build` 是一個任務名稱，整個任務會在 `ubuntu-latest` 虛擬機器上執行（可改用 Windows 或 macOS）。
 
 ---
@@ -101,7 +86,6 @@ jobs:
 - name: Checkout repository
   uses: actions/checkout@v3
 ```
-
 這讓虛擬機器取得你專案的完整內容。
 
 ---
@@ -114,7 +98,6 @@ jobs:
   with:
     python-version: '3.10'
 ```
-
 選擇你要用的 Python 版本。
 
 ---
@@ -141,8 +124,7 @@ jobs:
     sudo mv NotoSansCJKtc-Regular.otf /usr/share/fonts/
     sudo fc-cache -fv
 ```
-
-這步驟解決 `matplotlib` 中文亂碼問題。
+Google 的 [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) 解決相異作業系統間，執行 `matplotlib` 中文字型亂碼情形。
 
 ---
 
@@ -155,14 +137,14 @@ jobs:
 
 ---
 
-### 🧪 第五步：用範本產生主程式
+### 🧪 第五步：用模板檔產生主程式
 
 ```yaml
 - name: Generate weather_diary.py from template
   run: sed "s/YOUR_API_KEY/${{ secrets.WEATHER_API_KEY }}/" weather_diary.py.template > weather_diary.py
 ```
-
-這是安全的方式，用 GitHub 的 Secrets 加入秘密 API 金鑰。
+> 模板檔就是原先主程式採用 GitHub 的 Secrets 加入的方式再代入機密的 API 金鑰後，立即產生主程式的模板。
+> 也就是挖空部分如金鑰之類等等變數後，以另一變數（於 Secrets 設定）填入。再於副檔名後直接附加 ".template" 就是了！（ex：主程式名稱.py.template）
 
 ---
 
@@ -188,8 +170,8 @@ jobs:
     git commit -m "每日氣象更新：$(TZ=Asia/Taipei date '+%Y-%m-%d (%a)')" || echo "No changes to commit"
     git push https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git HEAD:main
 ```
-
 這段會將產生的圖表檔案自動推回 GitHub。
+> GITHUB_TOKEN 在專案建立時就有，無須前往設定。但要注意[權限問題](https://github.com/Li732375/Weather-diary/wiki/GitHub-Actions-%E8%87%AA%E5%8B%95%E5%8C%96%EF%BC%9A%E5%85%B6%E4%BB%96%E7%B4%B0%E7%AF%80#%E6%AC%8A%E9%99%90%E5%95%8F%E9%A1%8C)
 
 ---
 
