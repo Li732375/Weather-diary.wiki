@@ -290,14 +290,6 @@ processes=4 可以自己設定（如果電腦 CPU 比較強，可以開更多）
 
 ---
 
-### ✅ 所以改動的只有主程式部分：
-
-* 加入 `multiprocessing.Pool`
-* 把 `loc, index` 打包進 `worker(args)` 交給進程處理
-* 回傳結果後繼續寫 `weather.md`
-
----
-
 # 為何要多經過一層 worker 方法
 
 ### 🔧 1. **`map()` 更通用，與單參數函式相容**
@@ -344,7 +336,16 @@ def worker(args):
 `map()` 是 Python 內建的概念，而 `starmap()` 是 `multiprocessing` 專屬 API，不是每位新手一開始就熟悉。這使得很多網路文章和 Stack Overflow 回答仍偏好用 `map()` + tuple unpack。
 
 ---
+### 🔍 執行效率是否一樣？
+幾乎一樣。在 CPython 的 multiprocessing.Pool 實作中：
 
+map() 和 starmap() 底層使用同樣的任務分配與 IPC 管道（由 multiprocessing.forkserver 或 spawn 管理）；
+
+效率差異微乎其微（除非你在 worker() 中多包了一層耗時的錯誤處理或 log）；
+
+所以你可以理解為：
+
+效率基本一樣，但語意與程式碼可讀性是最大差別。
 ### ✅ 何時應該直接用 `starmap()`？
 
 當你：
@@ -367,5 +368,4 @@ def worker(args):
 
 ---
 
-你想把目前的程式簡化為 `starmap()` 寫法嗎？我可以幫你改寫範例。
 
