@@ -457,4 +457,3 @@ with Pool(processes=cpu_count()) as pool:
 
 ---
 
-需要我幫你具體分析你的程式是否有內層值得平行化的地方嗎？可以貼出雙層結構我來幫你看。
