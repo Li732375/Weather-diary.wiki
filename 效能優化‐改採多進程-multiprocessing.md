@@ -298,4 +298,74 @@ processes=4 可以自己設定（如果電腦 CPU 比較強，可以開更多）
 
 ---
 
-# 
+# 為何要多經過一層 worker 方法
+
+### 🔧 1. **`map()` 更通用，與單參數函式相容**
+
+許多程式一開始設計時，目標函式只接受「一個參數」，例如：
+
+```python
+def square(x):
+    return x * x
+```
+
+這種情況下自然使用 `map()`，直覺簡單：
+
+```python
+pool.map(square, [1, 2, 3])
+```
+
+因此許多教學和模板習慣優先介紹 `map()`，因為它符合「80% 情況」：單參數函式。
+
+---
+
+### 🔄 2. **參數轉接技巧彈性更高，便於包裝邏輯**
+
+使用 `worker()` 函式還有一個好處：
+
+你可以在這裡「包裝錯誤處理、Log、預處理」等其他任務：
+
+```python
+def worker(args):
+    try:
+        loc, index, Date_Now = args
+        print(f"處理：{loc['LocationName']}")
+        return get_trend_values(loc, index, Date_Now)
+    except Exception as e:
+        return f"錯誤：{e}"
+```
+
+這樣一來，就能把錯誤集中在一處處理，比直接用 `starmap()` 更方便調試。
+
+---
+
+### 🧠 3. **某些人對 `starmap()` 的認識較少**
+
+`map()` 是 Python 內建的概念，而 `starmap()` 是 `multiprocessing` 專屬 API，不是每位新手一開始就熟悉。這使得很多網路文章和 Stack Overflow 回答仍偏好用 `map()` + tuple unpack。
+
+---
+
+### ✅ 何時應該直接用 `starmap()`？
+
+當你：
+
+* 你的函式就是接受多參數；
+* 不需要在中間做額外包裝；
+* 想要程式碼更簡潔直接。
+
+這時 `starmap()` 更合適。
+
+---
+
+### 🧪 總結建議
+
+| 狀況                  | 選擇方式                 |
+| ------------------- | -------------------- |
+| 單參數函式               | `map()`              |
+| 多參數函式，簡單轉呼叫         | `starmap()`          |
+| 多參數函式，但需錯誤處理/log 包裝 | `map()` + `worker()` |
+
+---
+
+你想把目前的程式簡化為 `starmap()` 寫法嗎？我可以幫你改寫範例。
+
