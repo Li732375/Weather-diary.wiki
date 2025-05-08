@@ -18,6 +18,7 @@
 | **Multiprocessing** | 多進程  | 直接「開好幾個獨立副本」來平行處理，不共享記憶體。適合處理 CPU 密集的工作（例如：大量計算）。 |
 
 參考來源：https://zx7978123.medium.com/%E9%80%9F%E5%BA%A6%E9%9D%A9%E5%91%BD-python%E5%9F%B7%E8%A1%8C%E9%80%9F%E5%BA%A6%E7%9A%84%E6%A5%B5%E8%87%B4%E6%8F%90%E5%8D%87%E6%8C%87%E5%8D%97-multiprocessing-threading-asyncio-0500e865cb4e
+
 ---
 
 ### 🧵 多執行緒（Thread）
