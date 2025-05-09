@@ -298,7 +298,7 @@ print(type(coro))  # <class 'coroutine'>
 
 ---
 
-### *args、**kwargs
+### 可變引數 *args、**kwargs
 
 當你在 Python 中看到 `*args`、`**kwargs` 這類語法，它們代表函式的「可變引數」（variable arguments），可以讓函式接受任意數量的參數。這在寫「彈性很大」的函式時非常有用。
 
