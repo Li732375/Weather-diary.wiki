@@ -111,8 +111,6 @@ def func(a, b=2, *args, **kwargs):
 
 ---
 
-當然可以，以下是幾個簡單的 `*args` 和 `**kwargs` 釋例，幫你理解它們怎麼運作 👇
-
 ---
 
 ## ✅ `*args` 範例：加總任意個數字
@@ -184,5 +182,43 @@ b = 20
 args = (30, 40)
 kwargs = {'x': 100, 'y': 200}
 ```
+
+---
+參數名稱並**不一定**要叫 `args` 或 `kwargs`，只是 **Python 社群習慣這樣命名**（為了易讀性與統一風格）。
+
+---
+
+## ✅ 關鍵是「前綴符號」：`*` 和 `**`
+
+* `*`：代表接收「多個位置參數」
+* `**`：代表接收「多個關鍵字參數」
+
+參數名稱可以自訂，像這樣也是完全合法的：
+
+```python
+def example(*values, **options):
+    print("values =", values)
+    print("options =", options)
+
+example(1, 2, 3, debug=True, verbose=False)
+```
+
+### 🧾 輸出：
+
+```
+values = (1, 2, 3)
+options = {'debug': True, 'verbose': False}
+```
+
+---
+
+## ✅ 慣例名稱建議
+
+| 寫法         | 用途      | 建議名稱     | 是否固定  |
+| ---------- | ------- | -------- | ----- |
+| `*args`    | 任意位置參數  | `args`   | ❌（可改） |
+| `**kwargs` | 任意關鍵字參數 | `kwargs` | ❌（可改） |
+
+但為了團隊合作與他人維護，還是建議使用大家熟悉的名稱 `*args`, `**kwargs`， unless 有明確理由自訂。
 
 ---
