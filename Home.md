@@ -2,7 +2,7 @@
 
 這裡統合一些有關該專案製作過程印象深刻的紀錄或自我突破的嘀咕：
 
-- [關於資料來源](https://github.com/Li732375/weather-diary/wiki/%E8%B3%87%E6%96%99%E4%BE%86%E6%BA%90)
+- [關於資料來源](https://github.com/Li732375/Weather-diary/wiki/%E9%97%9C%E6%96%BC%E8%B3%87%E6%96%99%E4%BE%86%E6%BA%90)
 - [建立 GitHub Actions 自動化](https://github.com/Li732375/Weather-diary/wiki/%E5%BB%BA%E7%AB%8B-GitHub-Actions-%E8%87%AA%E5%8B%95%E5%8C%96)
 - [GitHub Actions 自動化：其他細節](https://github.com/Li732375/Weather-diary/wiki/GitHub-Actions-%E8%87%AA%E5%8B%95%E5%8C%96%EF%BC%9A%E5%85%B6%E4%BB%96%E7%B4%B0%E7%AF%80)
 - [效能優化-使用多執行緒](https://github.com/Li732375/Weather-diary/wiki/%E6%95%88%E8%83%BD%E5%84%AA%E5%8C%96%E2%80%90%E4%BD%BF%E7%94%A8%E5%A4%9A%E5%9F%B7%E8%A1%8C%E7%B7%92)
