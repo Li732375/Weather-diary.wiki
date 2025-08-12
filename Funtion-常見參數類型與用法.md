@@ -71,15 +71,28 @@ add_numbers(1, 2, 3, 4)   # => 10
 
 ## 🧩 5. 任意關鍵字參數（`**kwargs`）
 
-接收任意數量的 **key=value** 參數（組成一個 `dict`）。
+✅ `**kwargs` 範例：印出用戶資訊
 
 ```python
-def print_info(**kwargs):
+def print_user_info(**kwargs):
+    print("kwargs =", kwargs)
     for key, value in kwargs.items():
         print(f"{key}: {value}")
 
-print_info(name="Alice", age=25, country="Taiwan")
+# 呼叫方式
+print_user_info(name="Alice", age=25, city="Taipei")
 ```
+
+### 執行結果：
+
+```
+kwargs = {'name': 'Alice', 'age': 25, 'city': 'Taipei'}
+name: Alice
+age: 25
+city: Taipei
+```
+
+📌 `**kwargs` 會把所有關鍵字參數收集成一個字典（dict）。
 
 ✅ 這在寫「彈性函數」時非常常見。
 
@@ -113,55 +126,7 @@ def func(a, b=2, *args, **kwargs):
 
 ---
 
-## ✅ `*args` 範例：加總任意個數字
-
-```python
-def add_all(*args):
-    print("args =", args)
-    return sum(args)
-
-# 呼叫方式
-result = add_all(10, 20, 30)
-print("總和 =", result)
-```
-
-### 🧾 執行結果：
-
-```
-args = (10, 20, 30)
-總和 = 60
-```
-
-📌 `*args` 會把所有位置參數收集成一個 tuple。
-
----
-
-## ✅ `**kwargs` 範例：印出用戶資訊
-
-```python
-def print_user_info(**kwargs):
-    print("kwargs =", kwargs)
-    for key, value in kwargs.items():
-        print(f"{key}: {value}")
-
-# 呼叫方式
-print_user_info(name="Alice", age=25, city="Taipei")
-```
-
-### 🧾 執行結果：
-
-```
-kwargs = {'name': 'Alice', 'age': 25, 'city': 'Taipei'}
-name: Alice
-age: 25
-city: Taipei
-```
-
-📌 `**kwargs` 會把所有關鍵字參數收集成一個字典（dict）。
-
----
-
-## ✅ 綜合使用範例
+## 🧩 7. 綜合使用範例
 
 ```python
 def demo(a, b=1, *args, **kwargs):
@@ -174,7 +139,7 @@ def demo(a, b=1, *args, **kwargs):
 demo(10, 20, 30, 40, x=100, y=200)
 ```
 
-### 🧾 輸出結果：
+### 執行結果：
 
 ```
 a = 10
@@ -183,7 +148,7 @@ args = (30, 40)
 kwargs = {'x': 100, 'y': 200}
 ```
 
-## 7. 命名限制上是否為關鍵字?
+##  🧩 8. 命名限制上是否為關鍵字?
 ---
 參數名稱並**不一定**要叫 `args` 或 `kwargs`，只是 **Python 社群習慣這樣命名**（為了易讀性與統一風格）。
 
@@ -204,7 +169,7 @@ def example(*values, **options):
 example(1, 2, 3, debug=True, verbose=False)
 ```
 
-### 🧾 輸出：
+### 執行結果：
 
 ```
 values = (1, 2, 3)
@@ -223,3 +188,21 @@ options = {'debug': True, 'verbose': False}
 但為了團隊合作與他人維護，還是建議使用大家熟悉的名稱 `*args`, `**kwargs`， unless 有明確理由自訂。
 
 ---
+
+---
+
+### 🔸 呼叫函式時使用 `*` 展開列表/元組
+
+```python
+def greet(name, age, city):
+    print(f"{name} is {age} years old and lives in {city}")
+
+info = ("Alice", 25, "Taipei")
+greet(*info)
+```
+
+📌 `*info` 會把 tuple 拆成三個位置參數，效果就像：
+
+```python
+greet("Alice", 25, "Taipei")
+```
