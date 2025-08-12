@@ -82,7 +82,6 @@ def print_user_info(**kwargs):
 # 呼叫方式
 print_user_info(name="Alice", age=25, city="Taipei")
 ```
-
 ### 執行結果：
 
 ```
@@ -178,7 +177,7 @@ options = {'debug': True, 'verbose': False}
 
 ---
 
-## ✅ 慣例名稱建議
+### ✅ 慣例名稱建議
 
 | 寫法         | 用途      | 建議名稱     | 是否固定  |
 | ---------- | ------- | -------- | ----- |
