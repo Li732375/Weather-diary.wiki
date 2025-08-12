@@ -67,6 +67,22 @@ add_numbers(1, 2, 3, 4)   # => 10
 * `args` 可以是任何名稱，但慣例寫作 `*args`
 * 實際上是一個 tuple
 
+### 🔸 呼叫函式時使用 `*` 展開列表/元組
+
+```python
+def greet(name, age, city):
+    print(f"{name} is {age} years old and lives in {city}")
+
+info = ("Alice", 25, "Taipei")
+greet(*info)
+```
+
+📌 `*info` 會把 tuple 拆成三個位置參數，效果就像：
+
+```python
+greet("Alice", 25, "Taipei")
+```
+
 ---
 
 ## 🧩 5. 任意關鍵字參數（`**kwargs`）
@@ -187,21 +203,3 @@ options = {'debug': True, 'verbose': False}
 但為了團隊合作與他人維護，還是建議使用大家熟悉的名稱 `*args`, `**kwargs`， unless 有明確理由自訂。
 
 ---
-
----
-
-### 🔸 呼叫函式時使用 `*` 展開列表/元組
-
-```python
-def greet(name, age, city):
-    print(f"{name} is {age} years old and lives in {city}")
-
-info = ("Alice", 25, "Taipei")
-greet(*info)
-```
-
-📌 `*info` 會把 tuple 拆成三個位置參數，效果就像：
-
-```python
-greet("Alice", 25, "Taipei")
-```
